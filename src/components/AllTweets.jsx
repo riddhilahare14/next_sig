@@ -1,35 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-// import { getAll, likeTweet } from "@/services/tweets.service";
 import { getAllPosts, likePost } from '@/apis/post';
 
 export default function AllTweets() {
-  // const initialTweets = [
-  //   {
-  //     author: "Riddhi",
-  //     content: "Small steps every day lead to big changes.",
-  //     likes: 5
-  //   },
-  //   {
-  //     author: "Manas",
-  //     content: "Code. Debug. Learn. Repeat.",
-  //     likes: 7
-  //   },
-  //   {
-  //     author: "Madhura",
-  //     content: "Art speaks where words are unable to explain.",
-  //     likes: 6
-  //   },
-  // ];
-	// const [tweets, setTweets] = useState(initialTweets);
-	// const handleLikes = (index) => {
-	// 	setTweets((prev) =>
-	// 		prev.map((t, i) =>
-	// 			i === index ? {...t, likes: t.likes + 1} : t
-	// 		)
-	// 	);
-	// };
-
 	const [posts, setPosts] = useState([]);
 	useEffect(() => {
 		const loadPosts = async () => {

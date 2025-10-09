@@ -16,7 +16,6 @@ export default function Navbar() {
         <Link href="/" className="hover:text-shadow-gray-700 hover:text-shadow-2xs">Home</Link>
         <Link href="/myposts" className="hover:text-shadow-gray-700 hover:text-shadow-2xs">My Posts</Link>
         <Link href="/create" className="hover:text-shadow-gray-700 hover:text-shadow-2xs">Create</Link>
-        {/* <Link href="/about" className="hover:text-shadow-gray-700 hover:text-shadow-2xs">About</Link> */}
 				<button
 					onClick={handleLogout}
 					className="hover:text-shadow-gray-700 hover:text-shadow-2xs cursor-pointer"
