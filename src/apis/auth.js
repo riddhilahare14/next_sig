@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5001/api/user"
+  // baseURL: "http://localhost:5001/api/user"
+  baseURL: process.env.NEXT_PUBLIC_USER_API
 });
 
 export const signupUser = async (formData) => {

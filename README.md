@@ -1,201 +1,217 @@
-# 🎨 PictoTweets - Frontend
+# PictoTweets — Frontend (next_sig)
 
-A modern social media frontend application built with Next.js 14, featuring a clean UI for posting tweets, liking content, and managing your posts. Built with React, TypeScript, and Tailwind CSS.
+The **Next.js** frontend for the **PictoTweets** social posting platform. Users can register, log in, create posts/tweets, browse all public tweets, like them, and manage their own posts (edit/delete).
 
-## ✨ Features
+Built with **Next.js 15**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-- 🔐 **User Authentication**: Complete signup and login system with JWT tokens
-- 📝 **Post Management**: Create, edit, and delete your tweets
-- 🏠 **Home Feed**: View all public posts from users
-- 👤 **Personal Dashboard**: Manage your own tweets in one place
-- ❤️ **Like System**: Like posts from other users
-- ✏️ **Inline Editing**: Edit tweets directly from your posts page
-- 📱 **Responsive Design**: Mobile-friendly interface with Tailwind CSS
-- 🔒 **Protected Routes**: Automatic authentication checks and redirects
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Language**: JavaScript/TypeScript
-- **Styling**: Tailwind CSS
-- **HTTP Client**: Axios
-- **State Management**: React Hooks (useState, useEffect)
-- **Routing**: Next.js App Router with client-side navigation
-
-## 📋 Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-- Backend API running on `http://localhost:5001` (see backend repository)
-
-## 🚀 Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd <project-directory>
-```
-
-2. Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
-
-3. Update API base URLs (if needed):
-Edit the base URLs in the API files:
-- `src/apis/auth.js` - Line 4: `baseURL: "http://localhost:5001/api/user"`
-- `src/apis/post.js` - Line 4: `baseURL: "http://localhost:5001/api/post"`
-
-4. Run the development server:
-```bash
-npm run dev
-# or
-yarn dev
-```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+---
 
 ## 📁 Project Structure
 
 ```
-project/
+next_sig/
 ├── src/
+│   ├── apis/
+│   │   ├── auth.js          # Axios functions for signup, login, logout
+│   │   └── post.js          # Axios functions for all post operations
+│   │
 │   ├── app/
-│   │   ├── page.jsx              # Home page (all tweets)
-│   │   ├── layout.jsx            # Root layout
-│   │   ├── signup/
-│   │   │   └── page.jsx          # Signup page
+│   │   ├── layout.tsx        # Root layout wrapping all pages
+│   │   ├── page.tsx          # Home page — shows AllTweets (auth guarded)
 │   │   ├── signin/
-│   │   │   └── page.jsx          # Login page
-│   │   ├── myposts/
-│   │   │   └── page.jsx          # User's own posts
-│   │   └── create/
-│   │       └── page.jsx          # Create new post
-│   ├── components/
-│   │   ├── Navbar.jsx            # Navigation bar
-│   │   ├── AllTweets.jsx         # Display all public tweets
-│   │   └── MyTweets.jsx          # Display user's tweets with edit/delete
-│   └── apis/
-│       ├── auth.js               # Authentication API calls
-│       └── post.js               # Post-related API calls
-├── public/                       # Static assets
-└── tailwind.config.js            # Tailwind configuration
+│   │   │   └── page.jsx      # Sign In page
+│   │   ├── signup/
+│   │   │   └── page.jsx      # Sign Up / Registration page
+│   │   ├── create/
+│   │   │   └── page.jsx      # Create a new tweet/post
+│   │   └── myposts/
+│   │       └── page.jsx      # View, edit, and delete your own tweets
+│   │
+│   └── components/
+│       ├── Navbar.jsx        # Top navigation bar with logout
+│       ├── AllTweets.jsx     # Displays all public tweets with like button
+│       └── MyTweets.jsx      # Displays user's own tweets with edit/delete
+│
+├── public/                   # Static assets
+├── next.config.ts            # Next.js configuration
+├── tsconfig.json             # TypeScript configuration
+├── postcss.config.mjs        # PostCSS / Tailwind configuration
+└── package.json
 ```
 
-## 🌐 Pages & Routes
+---
 
-### Public Routes
-- `/signup` - User registration page
-- `/signin` - User login page
+## 🚀 Getting Started
 
-### Protected Routes (require authentication)
-- `/` - Home feed with all public tweets
-- `/myposts` - Your personal tweets with edit/delete options
-- `/create` - Create a new tweet
+### Prerequisites
 
-## 🔑 API Integration
+- **Node.js** v18+
+- The **backend** server running at `http://localhost:5001` (see `../backend/README.md`)
 
-### Authentication APIs (`src/apis/auth.js`)
-```javascript
-- signupUser(formData)     // Register new user
-- loginUser(formData)       // Login and get JWT token
-- logoutUser()              // Clear token from localStorage
-```
-
-### Post APIs (`src/apis/post.js`)
-```javascript
-- createPost(content)              // Create a new post
-- getAllPosts()                    // Get all public posts
-- getYourPosts()                   // Get user's own posts
-- likePost(postId)                 // Like a post
-- updatePost(postId, newContent)   // Update a post
-- deletePost(postId)               // Delete a post
-```
-
-All post APIs automatically attach the JWT token from localStorage via Axios interceptors.
-
-## 🎨 Key Features Explained
-
-### 🔐 Authentication Flow
-1. Users sign up with username, name, age, email, and password
-2. On login, JWT token is stored in localStorage
-3. Protected routes check for token and redirect to `/signin` if missing
-4. Token is automatically sent with all API requests via interceptors
-
-### ❤️ Like System
-- Click the heart emoji (❤️) to like any post
-- Like count updates in real-time
-- Users can like their own posts
-
-### ✏️ Post Editing
-- Click "Edit" button on your posts
-- Inline textarea appears for editing
-- Save or cancel changes
-- UI updates immediately on save
-
-### 🗑️ Post Deletion
-- Click "Delete" button to remove your post
-- Post is removed from the UI instantly
-- Only your own posts can be deleted
-
-## 🎨 UI/UX Features
-
-- **Gradient Backgrounds**: Fuchsia-themed color scheme
-- **Hover Effects**: Interactive buttons and links with hover states
-- **Responsive Layout**: Adapts to mobile, tablet, and desktop screens
-- **Loading States**: Button states and loading indicators
-- **Error Handling**: User-friendly error messages
-- **Form Validation**: Required fields and input validation
-
-## 🔒 Security Features
-
-- JWT token-based authentication
-- Protected routes with automatic redirects
-- Token stored in localStorage (client-side)
-- Automatic token attachment to API requests
-- Authorization checks on edit/delete operations
-
-## 🚧 Future Enhancements
-
-- [ ] Add user profile pages
-- [ ] Implement comments on posts
-- [ ] Add image upload functionality
-- [ ] Include search and filter options
-- [ ] Add follow/unfollow feature
-- [ ] Implement real-time updates with WebSockets
-- [ ] Add dark mode toggle
-- [ ] Include post timestamps
-- [ ] Add pagination for posts
-- [ ] Implement password reset functionality
-- [ ] Add user avatars
-- [ ] Include notification system
-
-## 🐛 Known Issues
-
-- localStorage is used for token storage (consider httpOnly cookies for production)
-- No token refresh mechanism
-- Limited error handling for network failures
-
-## 📦 Build for Production
+### Installation
 
 ```bash
-npm run build
-# or
-yarn build
+cd next_sig
+npm install
 ```
 
-Then start the production server:
+### Running the Development Server
+
 ```bash
-npm start
-# or
-yarn start
+npm run dev
 ```
 
-## 🧪 Development Tips
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- Use React DevTools for debugging components
-- Check browser console for API errors
-- Ensure backend is running before starting frontend
-- Clear localStorage if experiencing auth issues: `localStorage.clear()`
+> ⚠️ The backend must be running before you start the frontend, or API calls will fail.
+
+### Other Scripts
+
+```bash
+npm run build   # Build for production
+npm run start   # Start the production server
+npm run lint    # Run ESLint checks
+```
+
+---
+
+## 📄 Pages
+
+### `/signup` — Sign Up
+
+- Collects `username`, `name`, `age`, `email`, and `password`
+- Calls `POST /api/user/signup` on the backend
+- On success, redirects to `/signin`
+- Displays inline error messages on failure
+
+---
+
+### `/signin` — Sign In
+
+- Collects `email` and `password`
+- Calls `POST /api/user/login` on the backend
+- On success, stores the JWT token in `localStorage` as `token` and redirects to `/`
+- Displays "Invalid username or password" on failure
+- Provides a link to `/signup` for new users
+
+---
+
+### `/` — Home (All Tweets)
+
+- **Auth guarded**: checks `localStorage` for a `token`. Redirects to `/signin` if not found.
+- Renders the `<AllTweets />` component, which fetches and displays all public tweets
+- Each tweet shows the author's username, content, like count, and a ❤️ button
+
+---
+
+### `/create` — Create a Tweet
+
+- **Auth guarded** (implicitly via API — backend will reject requests without a token)
+- Provides a textarea for writing a new tweet
+- "Post" button is disabled until the user types something
+- On success, redirects back to `/`
+
+---
+
+### `/myposts` — My Posts
+
+- Renders the `<MyTweets />` component with the authenticated user's posts
+- Supports **inline editing**: clicking Edit reveals a textarea pre-filled with the current content, with Save and Cancel buttons
+- Supports **deletion**: clicking Delete immediately removes the post from the UI and database
+- Supports **liking** your own posts (for testing purposes)
+
+---
+
+## 🧩 Components
+
+### `Navbar`
+
+Fixed top navigation bar present on all authenticated pages.
+
+| Link     | Route      |
+|----------|------------|
+| Home     | `/`        |
+| My Posts | `/myposts` |
+| Create   | `/create`  |
+| Logout   | Clears token from `localStorage`, redirects to `/signin` |
+
+---
+
+### `AllTweets`
+
+- Fetches all posts via `GET /api/post/tweets` on mount
+- Renders each tweet with the author's `username`, `content`, and like count
+- Clicking ❤️ calls `POST /api/post/like/:id` and updates the UI optimistically
+
+---
+
+### `MyTweets`
+
+- Fetches the logged-in user's posts via `GET /api/post/yourtweets` on mount (uses token from `localStorage`)
+- Each tweet card has:
+  - **Like** (❤️): calls `POST /api/post/like/:id`
+  - **Edit**: expands an inline textarea editor; calls `PUT /api/post/update/:id` on save
+  - **Delete**: calls `DELETE /api/post/delete/:id` and removes the card from state
+
+---
+
+## 🔌 API Layer (`src/apis/`)
+
+All HTTP requests are made using **Axios**. The base URL points to the backend server.
+
+### `auth.js`
+
+| Function       | HTTP Call                   | Description               |
+|----------------|-----------------------------|---------------------------|
+| `signupUser`   | `POST /api/user/signup`     | Register a new user       |
+| `loginUser`    | `POST /api/user/login`      | Log in and receive token  |
+| `logoutUser`   | *(local)* removes token     | Clear session from browser|
+
+### `post.js`
+
+| Function       | HTTP Call                        | Auth Required | Description                    |
+|----------------|----------------------------------|---------------|--------------------------------|
+| `getAllPosts`  | `GET /api/post/tweets`           | No            | Fetch all public posts         |
+| `getYourPosts` | `GET /api/post/yourtweets`      | Yes           | Fetch authenticated user's posts |
+| `createPost`  | `POST /api/post/post`            | Yes           | Create a new post              |
+| `likePost`    | `POST /api/post/like/:id`        | Yes           | Like a post                    |
+| `updatePost`  | `PUT /api/post/update/:id`       | Yes           | Update a post's content        |
+| `deletePost`  | `DELETE /api/post/delete/:id`    | Yes           | Delete a post                  |
+
+An Axios **request interceptor** automatically reads the JWT token from `localStorage` and attaches it as the `auth-token` header on every request made through the `post.js` API instance.
+
+---
+
+## 🔐 Authentication Flow
+
+1. User logs in → backend returns a **JWT token**
+2. Frontend stores the token in **`localStorage`** under the key `token`
+3. All protected API calls include the token in the `auth-token` request header (handled automatically by the Axios interceptor in `post.js`)
+4. On **logout**, the token is removed from `localStorage` and the user is redirected to `/signin`
+5. The **Home** page checks for a token on load and redirects unauthenticated users to `/signin`
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology        | Purpose                            |
+|-------------------|------------------------------------|
+| Next.js 15        | React framework with App Router    |
+| React 19          | UI library                         |
+| TypeScript        | Type safety                        |
+| Tailwind CSS v4   | Utility-first styling              |
+| Axios             | HTTP client for API requests       |
+| ESLint            | Code linting                       |
+
+---
+
+## 🔗 Backend Connection
+
+This frontend connects to the **backend** Express.js API located at `../backend/`.
+
+- **Auth API base URL:** `http://localhost:5001/api/user`
+- **Post API base URL:** `http://localhost:5001/api/post`
+
+To change the backend URL (e.g. for production), update the `baseURL` values in:
+- `src/apis/auth.js`
+- `src/apis/post.js`

@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5001/api/post",
+  // baseURL: "http://localhost:5001/api/post",
+  baseURL: process.env.NEXT_PUBLIC_POST_API
 });
 
 // Attach token from localStorage if present
